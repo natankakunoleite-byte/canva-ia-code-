@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260827-05-ff67167","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/50d846425a1e5082.telemetry_sdk.js" integrity="sha512-Otbex+ztlVbcEGql0rXGd/3E3ee/hqAntg6DeuUEMG6pIPbXGOSvZbFZVzknAXi1tH/itQ+ijEhOTr2aWj6CXg=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio do Craque</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --pitch:#147440; --gold:#ffcf3e; --ink:#062317; --mint:#9bf7b9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:#fff; overflow-x:hidden; }
+    button { font:inherit; }
+    .app-shell { width:100%; min-height:calc(100 * min(var(--vh, 1vh), 1vh)); background:radial-gradient(circle at 50% -10%,#1a8550 0%,#08351f 42%,#02160d 100%); }
+    .screen { display:none; min-height:calc(100 * min(var(--vh, 1vh), 1vh)); width:100%; padding:30px 20px; align-items:center; justify-content:center; }
+    .screen.active { display:flex; animation:screenIn .45s ease both; }
+    @keyframes screenIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .stadium-lights { position:absolute; inset:25px 5% auto; height:230px; background:radial-gradient(circle,rgba(255,255,255,.85) 0 3px,transparent 5px) 0 0/42px 42px; opacity:.25; filter:blur(1px); mask-image:linear-gradient(to bottom,#000,transparent); }
+    .home-content { position:relative; z-index:1; width:100%; max-width:860px; text-align:center; }
+    .logo-ball { font-size:88px; line-height:1; animation:floatBall 2.6s ease-in-out infinite; }
+    @keyframes floatBall { 50% { transform:translateY(-16px) rotate(14deg); } }
+    .title-gradient { background:linear-gradient(180deg,#fff,#8dffb7); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 10px 35px rgba(0,0,0,.25); }
+    .main-action { border:0; cursor:pointer; border-radius:999px; padding:17px 38px; font-weight:900; box-shadow:0 8px 0 #a96800,0 16px 32px rgba(0,0,0,.3); transition:.2s; }
+    .main-action:hover:not(:disabled) { transform:translateY(-4px); box-shadow:0 12px 0 #a96800,0 20px 36px rgba(0,0,0,.35); }
+    .main-action:active:not(:disabled) { transform:translateY(3px); box-shadow:0 3px 0 #a96800; }
+    .main-action:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
+    .glass { background:rgba(255,255,255,.075); border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(10px); }
+    .game-width { width:min(1100px,100%); }
+    .topbar { display:flex; gap:16px; justify-content:space-between; align-items:center; margin-bottom:26px; }
+    .score-box { display:flex; gap:9px; flex-wrap:wrap; justify-content:flex-end; }
+    .score { background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.15); padding:9px 14px; border-radius:13px; font-weight:800; }
+    .players { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .player-card { color:#fff; width:100%; text-align:center; cursor:pointer; padding:28px 20px; border:2px solid transparent; border-radius:24px; background:linear-gradient(145deg,#103e29,#082518); transition:.25s; }
+    .player-card:hover,.player-card:focus-visible { transform:translateY(-7px); border-color:#63ff9d; outline:none; }
+    .player-card.selected { border-color:#ffe05b; box-shadow:0 0 28px rgba(255,224,91,.25); }
+    .stat-label { display:flex; justify-content:space-between; font-size:13px; margin:8px 0 4px; }
+    .stat-bar { height:7px; border-radius:100px; background:#173e2b; overflow:hidden; }
+    .stat-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#39ef7c,#d7ff5c); }
+    .stadium { position:relative; width:100%; max-width:900px; height:470px; overflow:hidden; margin:18px auto; border:3px solid rgba(255,255,255,.2); border-radius:29px; background:linear-gradient(to bottom,#13273d 0 24%,#214d32 24% 27%,#19713b 27%); box-shadow:0 25px 60px rgba(0,0,0,.4); }
+    .crowd { position:absolute; inset:0 0 auto; height:25%; background:radial-gradient(circle,#ffdc56 0 3px,transparent 4px) 0 0/30px 25px,radial-gradient(circle,#ef5252 0 3px,transparent 4px) 15px 10px/30px 25px; opacity:.65; }
+    .penalty-box { position:absolute; width:55%; height:55%; left:22.5%; top:29%; border:4px solid rgba(255,255,255,.75); border-bottom:0; }
+    .goal { position:absolute; width:48%; height:32%; left:26%; top:29%; border:8px solid #fff; border-bottom-width:10px; background:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 8px,transparent 8px 16px); }
+    .goalkeeper { position:absolute; z-index:4; top:9%; left:50%; font-size:70px; transform:translateX(-50%); transition:.55s cubic-bezier(.2,.8,.2,1); }
+    .goalkeeper.left { left:27%; transform:translateX(-50%) rotate(-15deg); } .goalkeeper.right { left:73%; transform:translateX(-50%) rotate(15deg); }
+    .ball { position:absolute; z-index:5; left:50%; bottom:16%; font-size:40px; transform:translateX(-50%); transition:.65s cubic-bezier(.2,.8,.2,1); }
+    .ball.left { left:31%; bottom:59%; transform:translateX(-50%) rotate(-360deg); } .ball.center { left:50%; bottom:63%; transform:translateX(-50%) rotate(-360deg); } .ball.right { left:69%; bottom:59%; transform:translateX(-50%) rotate(-360deg); }
+    .kicker { position:absolute; bottom:7%; left:50%; transform:translateX(-50%); font-size:62px; }
+    .shots { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:700px; margin:16px auto; }
+    .shot { border:2px solid rgba(255,255,255,.15); border-radius:16px; padding:14px; color:#fff; cursor:pointer; font-weight:900; background:rgba(0,0,0,.3); transition:.2s; }
+    .shot:hover:not(:disabled),.shot:focus-visible { background:#16763d; transform:translateY(-3px); outline:none; } .shot:disabled { opacity:.4; cursor:not-allowed; }
+    .quiz-card,.result-card { width:100%; max-width:800px; padding:34px; border-radius:28px; background:rgba(4,27,17,.85); border:1px solid rgba(255,255,255,.15); box-shadow:0 20px 60px rgba(0,0,0,.3); }
+    .progress { height:8px; overflow:hidden; border-radius:20px; background:#193c29; } .progress > div { height:100%; width:0; background:linear-gradient(90deg,#4cff8b,#efff62); transition:.35s; }
+    .question-panel { display:none; } .question-panel.active { display:block; animation:screenIn .3s ease; }
+    .answers { display:grid; gap:11px; } .answer { width:100%; text-align:left; cursor:pointer; border:2px solid rgba(255,255,255,.1); border-radius:15px; padding:15px 17px; color:#fff; background:#0c3221; transition:.2s; }
+    .answer:hover:not(:disabled),.answer:focus-visible { background:#155b34; border-color:#54f28c; outline:none; } .answer.correct { background:#15783e; border-color:#64ff9c; } .answer.wrong { background:#8b2b35; border-color:#ff6c77; }
+    .result-card { max-width:700px; text-align:center; } .result-variant { display:none; } .result-variant.active { display:block; animation:screenIn .35s ease; }
+    .trophy { font-size:88px; animation:floatBall 2s ease-in-out infinite; }
+    .sound-button { border:1px solid rgba(255,255,255,.2); color:#fff; background:rgba(0,0,0,.23); border-radius:12px; padding:9px; cursor:pointer; }
+    :focus-visible { outline:3px solid #ffe05b; outline-offset:3px; }
+    @media(max-width:700px) { .screen { padding:23px 16px; } .features,.players,.shots { grid-template-columns:1fr; } .topbar { align-items:flex-start; } .score-box { flex-direction:column; } .stadium { height:385px; } .goalkeeper { font-size:54px; } .kicker { font-size:49px; } .ball { font-size:32px; } .quiz-card,.result-card { padding:25px 18px; } }
+  </style>
+  <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
+  <script src="/_sdk/a6de989e8af05ea5.resizing_sdk.js" type="text/javascript" integrity="sha512-cceAQMIleYr/3eg7o5WzN46w0HpgI1sxi+5kDUb7CmTjHEpgBtINDxtOpnNeUtujjui8NG0OSDgUMl0/E2lT2A=="></script>
+ </head>
+ <body data-template-id="__page-root">
+  <div class="app-shell">
+   <section id="home" class="screen active" aria-labelledby="game-title">
+    <div class="stadium-lights" aria-hidden="true"></div>
+    <main class="home-content">
+     <div aria-hidden="true" class="logo-ball">
+      ⚽
+     </div>
+     <h1 id="game-title" data-template-id="home-title" class="canva-text title-gradient font-black uppercase leading-none"></h1>
+     <p data-template-id="home-subtitle" class="canva-text mt-4 mb-8 text-lg text-emerald-100"></p><button id="start-button" data-template-id="start-button" class="canva-button main-action" type="button"></button>
+     <div class="features mt-12 grid grid-cols-3 gap-4">
+      <article data-template-id="feature-penalties" class="canva-card glass rounded-2xl p-5">
+       <div class="text-4xl" aria-hidden="true">
+        🥅
+       </div>
+       <h2 data-template-id="feature-penalties-title" class="canva-text mt-2 font-bold"></h2>
+       <p data-template-id="feature-penalties-copy" class="canva-text mt-1 text-sm text-emerald-100"></p>
+      </article>
+      <article data-template-id="feature-quiz" class="canva-card glass rounded-2xl p-5">
+       <div class="text-4xl" aria-hidden="true">
+        🧠
+       </div>
+       <h2 data-template-id="feature-quiz-title" class="canva-text mt-2 font-bold"></h2>
+       <p data-template-id="feature-quiz-copy" class="canva-text mt-1 text-sm text-emerald-100"></p>
+      </article>
+      <article data-template-id="feature-trophy" class="canva-card glass rounded-2xl p-5">
+       <div class="text-4xl" aria-hidden="true">
+        🏆
+       </div>
+       <h2 data-template-id="feature-trophy-title" class="canva-text mt-2 font-bold"></h2>
+       <p data-template-id="feature-trophy-copy" class="canva-text mt-1 text-sm text-emerald-100"></p>
+      </article>
+     </div>
+    </main>
+   </section>
+   <section id="player-screen" class="screen" aria-labelledby="player-heading">
+    <main class="game-width">
+     <header class="topbar">
+      <div data-template-id="game-logo" class="canva-text font-black">
+       ⚽ DESAFIO DO CRAQUE
+      </div>
+      <div class="score-box">
+       <div class="score">
+        ⭐ <span id="player-score" aria-live="polite">0</span>
+       </div><button id="sound-toggle" class="sound-button" type="button" aria-label="Alternar som"><i data-lucide="volume-2"></i></button>
+      </div>
+     </header>
+     <h1 id="player-heading" data-template-id="player-heading" class="canva-text text-center font-black"></h1>
+     <p data-template-id="player-description" class="canva-text mb-7 text-center text-emerald-100"></p>
+     <div class="players"><button data-player="Rafael" class="player-card" type="button">
+       <div class="text-7xl">
+        🧑🏻‍🦱
+       </div><h2 data-template-id="rafael-name" class="canva-text mt-2 font-black"></h2><p data-template-id="rafael-position" class="canva-text mt-1 text-emerald-300"></p>
+       <div class="mt-4 text-left">
+        <div class="stat-label">
+         <span>Velocidade</span><span>95</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:95%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Finalização</span><span>90</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:90%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Força</span><span>75</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:75%"></div>
+        </div>
+       </div></button> <button data-player="Lucas" class="player-card" type="button">
+       <div class="text-7xl">
+        🧑🏽
+       </div><h2 data-template-id="lucas-name" class="canva-text mt-2 font-black"></h2><p data-template-id="lucas-position" class="canva-text mt-1 text-emerald-300"></p>
+       <div class="mt-4 text-left">
+        <div class="stat-label">
+         <span>Velocidade</span><span>82</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:82%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Finalização</span><span>94</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:94%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Força</span><span>80</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:80%"></div>
+        </div>
+       </div></button> <button data-player="Gabriel" class="player-card" type="button">
+       <div class="text-7xl">
+        🧑🏾‍🦲
+       </div><h2 data-template-id="gabriel-name" class="canva-text mt-2 font-black"></h2><p data-template-id="gabriel-position" class="canva-text mt-1 text-emerald-300"></p>
+       <div class="mt-4 text-left">
+        <div class="stat-label">
+         <span>Velocidade</span><span>78</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:78%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Finalização</span><span>88</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:88%"></div>
+        </div>
+        <div class="stat-label">
+         <span>Força</span><span>97</span>
+        </div>
+        <div class="stat-bar">
+         <div class="stat-fill" style="width:97%"></div>
+        </div>
+       </div></button>
+     </div>
+     <div class="mt-8 text-center">
+      <button id="continue-button" data-template-id="continue-button" class="canva-button main-action" type="button" disabled></button>
+     </div>
+    </main>
+   </section>
+   <section id="penalty-screen" class="screen" aria-labelledby="penalty-title">
+    <main class="game-width">
+     <header class="topbar">
+      <div data-template-id="penalty-logo" class="canva-text font-black">
+       ⚽ DESAFIO DO CRAQUE
+      </div>
+      <div class="score-box">
+       <div class="score">
+        ⭐ <span id="penalty-score">0</span>
+       </div>
+       <div class="score">
+        🔥 Combo: <span id="combo-score">0</span>
+       </div>
+      </div>
+     </header>
+     <div class="text-center">
+      <h1 id="penalty-title" data-template-id="penalty-title" class="canva-text font-black"></h1>
+      <p data-template-id="penalty-description" class="canva-text mt-1 text-emerald-100"></p>
+     </div>
+     <div class="stadium">
+      <div class="crowd"></div>
+      <div class="penalty-box"></div>
+      <div class="goal">
+       <div id="goalkeeper" class="goalkeeper">
+        🧤🧍
+       </div>
+      </div>
+      <div id="ball" class="ball">
+       ⚽
+      </div>
+      <div class="kicker">
+       🧍
+      </div>
+     </div>
+     <div id="penalty-message" class="min-h-12 text-center text-xl font-black" aria-live="polite"></div>
+     <div class="shots"><button data-template-id="shot-left" class="canva-button shot" data-direction="left" type="button"></button> <button data-template-id="shot-center" class="canva-button shot" data-direction="center" type="button"></button> <button data-template-id="shot-right" class="canva-button shot" data-direction="right" type="button"></button>
+     </div>
+    </main>
+   </section>
+   <section id="quiz-screen" class="screen" aria-labelledby="quiz-title">
+    <main class="game-width">
+     <header class="topbar">
+      <div id="quiz-title" data-template-id="quiz-logo" class="canva-text font-black"></div>
+      <div class="score">
+       ⭐ <span id="quiz-score">0</span>
+      </div>
+     </header>
+     <div class="quiz-card mx-auto">
+      <div class="progress mb-6">
+       <div id="quiz-progress"></div>
+      </div>
+      <div class="question-panel active" data-question="0">
+       <p data-template-id="q1-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q1-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q1-a" class="canva-button answer" data-correct="false"></button><button data-template-id="q1-b" class="canva-button answer" data-correct="false"></button><button data-template-id="q1-c" class="canva-button answer" data-correct="true"></button><button data-template-id="q1-d" class="canva-button answer" data-correct="false"></button>
+       </div>
+      </div>
+      <div class="question-panel" data-question="1">
+       <p data-template-id="q2-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q2-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q2-a" class="canva-button answer" data-correct="false"></button><button data-template-id="q2-b" class="canva-button answer" data-correct="false"></button><button data-template-id="q2-c" class="canva-button answer" data-correct="false"></button><button data-template-id="q2-d" class="canva-button answer" data-correct="true"></button>
+       </div>
+      </div>
+      <div class="question-panel" data-question="2">
+       <p data-template-id="q3-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q3-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q3-a" class="canva-button answer" data-correct="false"></button><button data-template-id="q3-b" class="canva-button answer" data-correct="true"></button><button data-template-id="q3-c" class="canva-button answer" data-correct="false"></button><button data-template-id="q3-d" class="canva-button answer" data-correct="false"></button>
+       </div>
+      </div>
+      <div class="question-panel" data-question="3">
+       <p data-template-id="q4-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q4-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q4-a" class="canva-button answer" data-correct="false"></button><button data-template-id="q4-b" class="canva-button answer" data-correct="false"></button><button data-template-id="q4-c" class="canva-button answer" data-correct="false"></button><button data-template-id="q4-d" class="canva-button answer" data-correct="true"></button>
+       </div>
+      </div>
+      <div class="question-panel" data-question="4">
+       <p data-template-id="q5-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q5-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q5-a" class="canva-button answer" data-correct="false"></button><button data-template-id="q5-b" class="canva-button answer" data-correct="true"></button><button data-template-id="q5-c" class="canva-button answer" data-correct="false"></button><button data-template-id="q5-d" class="canva-button answer" data-correct="false"></button>
+       </div>
+      </div>
+      <div class="question-panel" data-question="5">
+       <p data-template-id="q6-number" class="canva-text font-bold text-emerald-300"></p>
+       <h2 data-template-id="q6-question" class="canva-text my-4 font-bold"></h2>
+       <div class="answers">
+        <button data-template-id="q6-a" class="canva-button answer" data-correct="true"></button><button data-template-id="q6-b" class="canva-button answer" data-correct="false"></button><button data-template-id="q6-c" class="canva-button answer" data-correct="false"></button><button data-template-id="q6-d" class="canva-button answer" data-correct="false"></button>
+       </div>
+      </div>
+      <p id="quiz-feedback" class="mt-5 min-h-6 font-bold" aria-live="polite"></p>
+     </div>
+    </main>
+   </section>
+   <section id="result-screen" class="screen" aria-label="Resultado final">
+    <main class="result-card">
+     <div id="result-low" class="result-variant">
+      <div class="trophy">
+       ⚽
+      </div>
+      <h1 data-template-id="result-low-title" class="canva-text mt-3 font-black"></h1>
+      <p data-template-id="result-low-message" class="canva-text mt-3 text-emerald-100"></p>
+     </div>
+     <div id="result-mid" class="result-variant">
+      <div class="trophy">
+       🥈
+      </div>
+      <h1 data-template-id="result-mid-title" class="canva-text mt-3 font-black"></h1>
+      <p data-template-id="result-mid-message" class="canva-text mt-3 text-emerald-100"></p>
+     </div>
+     <div id="result-high" class="result-variant">
+      <div class="trophy">
+       🥇
+      </div>
+      <h1 data-template-id="result-high-title" class="canva-text mt-3 font-black"></h1>
+      <p data-template-id="result-high-message" class="canva-text mt-3 text-emerald-100"></p>
+     </div>
+     <div id="result-best" class="result-variant">
+      <div class="trophy">
+       🏆
+      </div>
+      <h1 data-template-id="result-best-title" class="canva-text mt-3 font-black"></h1>
+      <p data-template-id="result-best-message" class="canva-text mt-3 text-emerald-100"></p>
+     </div>
+     <div id="final-score" class="my-5 text-4xl font-black text-yellow-300" aria-live="polite"></div><button id="restart-button" data-template-id="restart-button" class="canva-button main-action" type="button"></button>
+    </main>
+   </section>
+  </div>
+  <script src="/_sdk/32b5df5c9e791b84.editing_sdk.js" integrity="sha512-GR6onBO6a4OXCEWjJr3J5SnC5JY67X7RCAiMRpOa2PonluOQlBKrbHUWMck4+e73st/dspPngOjAjH//UV4K2Q=="></script>
+  <script>
+    let selectedPlayer = "", score = 0, combo = 0, penalties = 0, quizIndex = 0, canShoot = true, soundOn = true;
+    const screens = document.querySelectorAll(".screen");
+    const players = document.querySelectorAll(".player-card");
+    const shotButtons = document.querySelectorAll(".shot");
+    const panels = document.querySelectorAll(".question-panel");
+
+    function showScreen(id) { screens.forEach(s => s.classList.toggle("active", s.id === id)); }
+    function updateScores() { ["player-score","penalty-score","quiz-score"].forEach(id => document.getElementById(id).textContent = score); document.getElementById("combo-score").textContent = combo; }
+    function resetField() { document.getElementById("goalkeeper").className="goalkeeper"; document.getElementById("ball").className="ball"; }
+    function playTone(goal) {
+      if (!soundOn) return;
+      try { const ctx=new (window.AudioContext||window.webkitAudioContext)(), o=ctx.createOscillator(), g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=goal?700:250; g.gain.setValueAtTime(.07,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35); o.start(); o.stop(ctx.currentTime+.35); } catch(e) {}
+    }
+    function startGame() { score=0; combo=0; penalties=0; quizIndex=0; selectedPlayer=""; canShoot=true; updateScores(); players.forEach(p=>p.classList.remove("selected")); document.getElementById("continue-button").disabled=true; showScreen("player-screen"); }
+    function beginPenalty() { penalties=0; combo=0; canShoot=true; resetField(); updateScores(); document.getElementById("penalty-message").textContent="Escolha um canto!"; shotButtons.forEach(b=>b.disabled=false); showScreen("penalty-screen"); }
+    function takePenalty(direction) {
+      if (!canShoot) return; canShoot=false; shotButtons.forEach(b=>b.disabled=true);
+      const keeper=["left","center","right"][Math.floor(Math.random()*3)], message=document.getElementById("penalty-message");
+      document.getElementById("goalkeeper").className="goalkeeper "+keeper; document.getElementById("ball").className="ball "+direction;
+      setTimeout(()=>{ penalties++; if(direction!==keeper){ combo++; const points=combo>=3?150:100; score+=points; message.textContent="⚽ GOOOOOOL! +"+points+" pontos"; message.style.color="#ffe45b"; playTone(true); } else { combo=0; message.textContent="🧤 DEFESA DO GOLEIRO!"; message.style.color="#ff8585"; playTone(false); } updateScores();
+        setTimeout(()=>{ if(penalties>=5) showQuiz(); else { resetField(); canShoot=true; shotButtons.forEach(b=>b.disabled=false); message.style.color="#fff"; message.textContent="Pênalti "+(penalties+1)+" de 5. Escolha um canto!"; } },1250);
+      },650);
+    }
+    function showQuiz() { quizIndex=0; panels.forEach((p,i)=>p.classList.toggle("active",i===0)); document.getElementById("quiz-progress").style.width="0%"; document.getElementById("quiz-feedback").textContent=""; showScreen("quiz-screen"); }
+    function answerQuestion(button) {
+      const panel=panels[quizIndex]; if(panel.dataset.answered) return; panel.dataset.answered="true";
+      const answers=panel.querySelectorAll(".answer"), correct=button.dataset.correct==="true";
+      answers.forEach(a=>{a.disabled=true; if(a.dataset.correct==="true")a.classList.add("correct");});
+      if(correct){ score+=100; document.getElementById("quiz-feedback").textContent="✅ Resposta correta! +100 pontos"; playTone(true); } else { button.classList.add("wrong"); document.getElementById("quiz-feedback").textContent="❌ Resposta incorreta!"; playTone(false); }
+      updateScores();
+      setTimeout(()=>{ quizIndex++; if(quizIndex>=panels.length) finishGame(); else { panels.forEach((p,i)=>p.classList.toggle("active",i===quizIndex)); document.getElementById("quiz-progress").style.width=(quizIndex/panels.length*100)+"%"; document.getElementById("quiz-feedback").textContent=""; } },1100);
+    }
+    function finishGame() { document.getElementById("quiz-progress").style.width="100%"; const id=score>=1000?"result-best":score>=700?"result-high":score>=400?"result-mid":"result-low"; document.querySelectorAll(".result-variant").forEach(v=>v.classList.toggle("active",v.id===id)); document.getElementById("final-score").textContent=score+" pontos"; showScreen("result-screen"); }
+    document.getElementById("start-button").addEventListener("click",startGame);
+    players.forEach(p=>p.addEventListener("click",()=>{players.forEach(x=>x.classList.remove("selected"));p.classList.add("selected");selectedPlayer=p.dataset.player;document.getElementById("continue-button").disabled=false;}));
+    document.getElementById("continue-button").addEventListener("click",()=>{if(selectedPlayer)beginPenalty();});
+    shotButtons.forEach(b=>b.addEventListener("click",()=>takePenalty(b.dataset.direction)));
+    document.querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>answerQuestion(b)));
+    document.getElementById("restart-button").addEventListener("click",()=>{panels.forEach(p=>{delete p.dataset.answered;p.querySelectorAll(".answer").forEach(a=>{a.disabled=false;a.classList.remove("correct","wrong");});});showScreen("home");});
+    document.getElementById("sound-toggle").addEventListener("click",function(){soundOn=!soundOn;this.innerHTML=soundOn?'<i data-lucide="volume-2"></i>':'<i data-lucide="volume-x"></i>'; lucide.createIcons();});
+    lucide.createIcons();
+  </script>
+ </body>
+</html>
